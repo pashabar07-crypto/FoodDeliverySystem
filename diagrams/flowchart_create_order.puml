@@ -1,0 +1,37 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam roundCorner 0
+skinparam defaultFontName "Times New Roman"
+skinparam dpi 300
+skinparam defaultFontSize 32
+skinparam activityFontSize 32
+skinparam activityDiamondFontSize 30
+skinparam transitionFontSize 30
+skinparam ArrowFontSize 30
+skinparam ArrowThickness 3
+skinparam ActivityBorderThickness 3
+skinparam nodesep 20
+skinparam ranksep 40
+start
+:Создать корзину;
+repeat
+  :Выбрать блюдо и количество;
+  :Проверить доступность и лимит 20;
+  if (Позиция допустима?) then (да)
+    :Добавить в корзину;
+  else (нет)
+    :Уведомление об отказе;
+  endif
+  :Показать стоимость и ожидание;
+  :Выбрать способ оплаты;
+  if (Оплата успешна?) then (да)
+    :Статус Подтвержден;
+    :Сохранить заказ и чек;
+  else (нет)
+    :Сохранить корзину;
+  endif
+repeat while (Заказ не оформлен?) is (да)
+:Вернуться в меню;
+stop
+@enduml

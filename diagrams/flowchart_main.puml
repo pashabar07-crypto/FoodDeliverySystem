@@ -1,0 +1,38 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam roundCorner 0
+skinparam defaultFontName "Times New Roman"
+skinparam dpi 300
+skinparam defaultFontSize 32
+skinparam activityFontSize 32
+skinparam activityDiamondFontSize 30
+skinparam transitionFontSize 30
+skinparam ArrowFontSize 30
+skinparam ArrowThickness 3
+skinparam ActivityBorderThickness 3
+skinparam nodesep 20
+skinparam ranksep 40
+start
+:Загрузить файлы данных;
+while (Работа продолжается?) is (да)
+  :Главное меню;
+  if (Выбор?) then (0 - выход)
+    :Сохранить данные;
+    stop
+  else (продолжить)
+    if (Выбор?) then (2 - регистрация)
+      :Создать клиента;
+    else (1 - вход)
+      :Ввести логин и пароль;
+      if (Пароль верный?) then (да)
+        :Меню роли;
+        :Обработать команды;
+      else (нет)
+        :Ошибка входа;
+      endif
+    endif
+  endif
+endwhile (нет)
+stop
+@enduml

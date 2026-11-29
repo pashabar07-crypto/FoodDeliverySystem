@@ -1,0 +1,40 @@
+@startuml
+left to right direction
+skinparam monochrome true
+skinparam shadowing false
+skinparam roundCorner 0
+skinparam defaultFontName "Times New Roman"
+skinparam dpi 300
+skinparam actorFontSize 30
+skinparam usecaseFontSize 27
+skinparam ArrowFontSize 26
+skinparam ArrowThickness 2.5
+skinparam nodesep 45
+skinparam ranksep 80
+actor "Курьер" as Courier
+actor "Администратор" as Admin
+
+rectangle "Подсистема сотрудника" {
+  usecase "Авторизация" as UCAuth
+  usecase "Просмотр каталога" as UCCatalog
+  usecase "Управление каталогом" as UCDishes
+  usecase "Назначение курьера" as UCAssign
+  usecase "Подтверждение доставки" as UCDeliver
+  usecase "Управление пользователями" as UCUsers
+  usecase "Добавление курьера" as UCAdd
+  usecase "Удаление курьера" as UCDel
+  usecase "Сводный отчет" as UCReport
+}
+
+Courier --> UCAuth
+Courier --> UCDeliver
+Admin --> UCAuth
+Admin --> UCCatalog
+Admin --> UCDishes
+Admin --> UCAssign
+Admin --> UCUsers
+Admin --> UCReport
+
+UCUsers ..> UCAdd : include
+UCUsers ..> UCDel : include
+@enduml
