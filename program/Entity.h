@@ -6,7 +6,6 @@
 namespace FoodDeliverySystem {
 using namespace std;
 
-// Абстрактный базовый класс для всех доменных сущностей системы
 class Entity {
 protected:
     int id;

@@ -9,7 +9,6 @@
 namespace FoodDeliverySystem {
 using namespace std;
 
-// Класс промокода на скидку или бесплатную доставку
 class PromoCode : public Entity {
     string code;
     int discountPercent;

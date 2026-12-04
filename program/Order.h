@@ -11,7 +11,6 @@
 namespace FoodDeliverySystem {
 using namespace std;
 
-// Класс заказа службы доставки еды (с динамическим буфером чека)
 class Order : public Entity {
 public:
     static constexpr int maxQuantityPerDish = 20;
@@ -58,7 +57,6 @@ private:
     int customerRating;
     string customerReview;
 
-    // Динамически выделяемый буфер для отчета-чека
     char* receiptBuffer;
 
 public:
@@ -116,7 +114,6 @@ public:
     void setCustomerRating(int rating, const string& review);
     void setPayment(unique_ptr<IPaymentMethod> newPayment);
 
-    // Перегруженные методы добавления блюда в заказ
     void addDish(shared_ptr<Dish> dish);
     void addDish(shared_ptr<Dish> dish, int quantity);
     void addDish(shared_ptr<Dish> dish, int quantity, const string& without);

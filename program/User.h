@@ -12,7 +12,6 @@ using namespace std;
 
 class Order;
 
-// Абстрактный базовый класс пользователя системы (2-й уровень наследования)
 class User : public Entity {
 protected:
     string login;
@@ -51,7 +50,6 @@ public:
     friend ostream& operator<<(ostream& out, const User& user);
 };
 
-// Клиент службы доставки со скидочной картой и избранным (3-й уровень наследования)
 class Customer : public User {
     string address;
     double bonusPoints;
@@ -74,7 +72,6 @@ public:
     int getCompletedOrders() const { return completedOrders; }
     const vector<int>& getFavoriteIds() const { return favoriteDishIds; }
 
-    // Простая накопительная скидочная карта (5% после 3 доставленных заказов)
     string getCardNumber() const;
     bool hasDiscountCard() const { return completedOrders >= discountThresholdOrders; }
     int getCardDiscountPercent() const { return hasDiscountCard() ? discountCardPercent : 0; }
@@ -93,8 +90,6 @@ public:
     string toString() const override;
     void save(ostream& out) const override;
 };
-
-// Абстрактный промежуточный класс персонала (3-й уровень наследования)
 class Staff : public User {
 protected:
     string position;
@@ -109,7 +104,6 @@ public:
     string toString() const override;
 };
 
-// Курьер службы доставки (4-й уровень наследования)
 class Courier : public Staff {
     string vehicle;
     bool onShift;
@@ -143,7 +137,6 @@ public:
     void save(ostream& out) const override;
 };
 
-// Администратор системы (4-й уровень наследования)
 class Admin : public Staff {
     int accessLevel;
 

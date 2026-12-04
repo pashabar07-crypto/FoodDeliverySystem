@@ -9,7 +9,6 @@
 namespace FoodDeliverySystem {
 using namespace std;
 
-// Класс блюда в меню службы доставки
 class Dish : public Entity {
     string name;
     string category;

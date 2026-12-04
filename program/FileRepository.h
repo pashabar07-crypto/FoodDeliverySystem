@@ -11,7 +11,6 @@
 namespace FoodDeliverySystem {
 using namespace std;
 
-// Шаблонный класс-репозиторий для хранения и сохранения сущностей в файл
 template <typename T>
 class FileRepository {
     vector<shared_ptr<T>> items;
@@ -58,13 +57,11 @@ public:
         return result;
     }
 
-    // Шаблонный метод сортировки записей
     template <typename Compare>
     void sort(Compare compare) {
         stable_sort(items.begin(), items.end(), compare);
     }
 
-    // Шаблонный метод фильтрации записей
     template <typename Predicate>
     vector<shared_ptr<T>> filter(Predicate predicate) const {
         vector<shared_ptr<T>> result;
@@ -76,7 +73,6 @@ public:
         return result;
     }
 
-    // Шаблонный метод поиска первой подходящей записи
     template <typename Predicate>
     shared_ptr<T> findFirst(Predicate predicate) const {
         for (const auto& item : items) {

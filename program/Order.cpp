@@ -49,7 +49,7 @@ int deliveryMinutesByVehicle(const string& vehicle) {
     return Order::baseDeliveryMinutes;
 }
 
-} // namespace
+} 
 
 Order::Order(int id, int customerId)
     : Entity(id),

@@ -47,7 +47,6 @@ void DeliverySystemApp::initializeData() {
     }
 
     if (!fs::exists("data/dishes.txt") || fs::file_size("data/dishes.txt") == 0) {
-        // 37 блюд в 10 логичных категориях (удобная нумерация по порядку)
         dishesRepo.add(make_shared<Dish>(1, "Комбо Пицца-дуэт", "Комбо-наборы", 38.00, true,
             "Пицца Маргарита, Пицца Пепперони, 2 сока апельсиновых", 1250, 2100, 18, "Хит", 0, 0, 15));
         dishesRepo.add(make_shared<Dish>(2, "Комбо Бургер-ланч", "Комбо-наборы", 19.50, true,
@@ -503,7 +502,6 @@ vector<shared_ptr<Dish>> DeliverySystemApp::showDishes(const vector<shared_ptr<D
         return ordered;
     }
 
-    // Сохраняем логичный порядок категорий, чтобы номера № шли строго 1..N подряд
     vector<string> catOrder = getOrderedCategories();
     map<string, vector<shared_ptr<Dish>>> grouped;
     for (const auto& dish : dishes) {
@@ -929,7 +927,7 @@ void DeliverySystemApp::recalculateCart(const Customer& customer, Order& cart) c
 }
 
 void DeliverySystemApp::menuScreen(Customer& customer, shared_ptr<Order>& cart) {
-    // По умолчанию открываем с удобного выбора категории, чтобы не перегружать экран
+
     vector<shared_ptr<Dish>> currentView = dishesRepo.getAll();
     string viewTitle = "ВСЕ МЕНЮ";
 
@@ -1043,7 +1041,7 @@ void DeliverySystemApp::addToCart(Customer& customer, shared_ptr<Order>& cart, s
 
     try {
         if (quantity == 1 && without.empty()) {
-            *cart += dish; // Использование перегруженного оператора +=
+            *cart += dish;
         } else {
             cart->addDish(dish, quantity, without);
         }
@@ -1085,7 +1083,7 @@ void DeliverySystemApp::showCart(const Customer& customer, const Order& order) c
     double subtotal = order.calculateSubtotal();
     double afterDiscounts = max(0.0, subtotal - order.calculateDiscount());
 
-    // Прогресс-бары маркетинговых порогов (подарок и бесплатная доставка)
+ 
     if (subtotal < Order::giftThreshold) {
         printProgressBar("До ПОДАРКА к заказу:     ", subtotal, Order::giftThreshold);
     } else if (order.getGiftItem().empty()) {
@@ -1324,7 +1322,7 @@ void DeliverySystemApp::cartMenu(Customer& customer, shared_ptr<Order>& cart) {
         if (choice == 2) {
             int num = readInt("Номер позиции N (0 - отмена): ", 0, static_cast<int>(cart->getDishes().size()));
             if (num > 0) {
-                string excl = chooseExcluded(*(*cart)[num - 1]); // Использование operator[]
+                string excl = chooseExcluded(*(*cart)[num - 1]); 
                 cart->updatePositionExcluded(num - 1, excl);
                 printSuccess("Состав позиции обновлен.");
                 pauseScreen();
@@ -1372,7 +1370,7 @@ void DeliverySystemApp::cartMenu(Customer& customer, shared_ptr<Order>& cart) {
             continue;
         }
 
-        // Оформление и оплата
+   
         if (cart->getDeliveryAddress().empty()) {
             cart->setDeliveryAddress(readDeliveryAddress(customer));
         }

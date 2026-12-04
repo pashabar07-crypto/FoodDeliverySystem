@@ -12,7 +12,6 @@
 namespace FoodDeliverySystem {
 using namespace std;
 
-// Главный контроллер приложения (паттерн Одиночка / Singleton)
 class DeliverySystemApp {
     FileRepository<User> usersRepo;
     FileRepository<Dish> dishesRepo;
@@ -25,7 +24,6 @@ class DeliverySystemApp {
     void loadData();
     void saveAll();
 
-    // Авторизация и регистрация
     shared_ptr<User> authorize();
     void registerCustomer();
     void guestMenuPreview();
@@ -34,7 +32,6 @@ class DeliverySystemApp {
     void courierMenu(shared_ptr<User> user);
     void adminMenu(shared_ptr<User> user);
 
-    // Каталог блюд (удобная нумерация по порядку, категории, акции, избранное)
     void adminCatalogMenu();
     vector<shared_ptr<Dish>> showDishes(const vector<shared_ptr<Dish>>& dishes,
         const Customer* customer = nullptr) const;
@@ -49,7 +46,6 @@ class DeliverySystemApp {
     void editDish();
     void deleteDish();
 
-    // Заказы и корзина клиента
     void menuScreen(Customer& customer, shared_ptr<Order>& cart);
     void addToCartFromList(const vector<shared_ptr<Dish>>& displayed,
         Customer& customer, shared_ptr<Order>& cart);
@@ -70,13 +66,11 @@ class DeliverySystemApp {
     void customerProfileMenu(Customer& customer);
     void writeReceipt(Order& order);
 
-    // Работа курьера
     void takeCourierOrder(Courier& courier);
     void showCourierActiveOrders(Courier& courier) const;
     void updateCourierDelivery(Courier& courier);
     void showCourierStats(Courier& courier) const;
 
-    // Администрирование пользователей, промокодов, заказов и отчетность
     void manageUsersMenu(Admin& admin);
     void showUsers(const vector<shared_ptr<User>>& users) const;
     void searchAndFilterUsers() const;
@@ -100,7 +94,6 @@ class DeliverySystemApp {
     void deleteOrder();
     void makeSummaryReport() const;
 
-    // Вспомогательные методы ввода и поиска
     string readPassword() const;
     string readLogin() const;
     string readDeliveryAddress(Customer& customer);

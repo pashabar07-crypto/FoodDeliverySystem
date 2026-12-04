@@ -5,7 +5,6 @@
 namespace FoodDeliverySystem {
 using namespace std;
 
-// Абстрактный класс стратегии оплаты (паттерн Стратегия)
 class IPaymentMethod {
 public:
     virtual ~IPaymentMethod() = default;
@@ -14,7 +13,6 @@ public:
     virtual string getDetails() const = 0;
 };
 
-// Оплата наличными курьеру (с указанием купюры для сдачи)
 class CashPayment : public IPaymentMethod {
     double changeFrom;
 
@@ -27,7 +25,6 @@ public:
     double getChangeFrom() const { return changeFrom; }
 };
 
-// Оплата банковской картой (учебная симуляция списания средств)
 class CardPayment : public IPaymentMethod {
     string cardNumber;
     double cardFunds;
@@ -41,7 +38,6 @@ public:
     double getCardFunds() const { return cardFunds; }
 };
 
-// Оплата бонусными баллами программы лояльности
 class BonusPayment : public IPaymentMethod {
     double availablePoints;
 

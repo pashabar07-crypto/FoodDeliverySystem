@@ -95,23 +95,23 @@ string repeatUtf8(const string& symbol, int count) {
 
 int pickCellColor(const string& cell) {
     if (cell == "Стоп-лист" || cell == "Отменен" || cell == "Блок" || cell == "Откл.") {
-        return 12; // красный
+        return 12; 
     }
     if (cell == "В наличии" || cell == "Доставлен" || cell == "Активен") {
-        return 10; // зеленый
+        return 10; 
     }
     if (cell.find("АКЦИЯ") != string::npos || cell.find("[Хит]") != string::npos ||
         cell == "Готовится" || cell == "В пути" || cell == "Готов к выдаче") {
-        return 14; // желтый
+        return 14; 
     }
     if (cell.find("[Новинка]") != string::npos || cell.find("[Веган]") != string::npos ||
         cell == "Подтвержден" || cell == "Назначен курьеру") {
-        return 11; // голубой
+        return 11;
     }
     return 7;
 }
 
-} // namespace
+}
 
 void initConsole() {
 #ifdef _WIN32
@@ -316,7 +316,6 @@ void printMenu(ostream& out, const vector<string>& headers, const vector<int>& w
     for (size_t s = 0; s < sections.size(); ++s) {
         const auto& section = sections[s];
         string title = fitCell(section.first, static_cast<size_t>(max(1, innerWidth - 2)));
-        // Убираем лишние пробелы справа для красивого центрирования
         string trimmedTitle = StringUtils::trim(title);
         int titleLen = static_cast<int>(utf8Length(trimmedTitle));
         int leftPad = max(0, (innerWidth - titleLen) / 2);
