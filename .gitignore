@@ -35,8 +35,9 @@ bld/
 [Ll]og/
 [Ll]ogs/
 
-# Временная тестовая папка и старый архив в корне репозитория
+# Временная тестовая папка, диаграммы и старый архив в корне репозитория
 /build/
+/diagrams/
 /FoodDeliverySystem_VS.zip
 
 # Visual Studio 2015/2017 cache/options directory

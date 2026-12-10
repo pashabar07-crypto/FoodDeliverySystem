@@ -121,11 +121,7 @@ bool isSafeText(const string& text) {
 string currentDateTime() {
     time_t now = time(nullptr);
     tm localTime{};
-#ifdef _WIN32
     localtime_s(&localTime, &now);
-#else
-    localtime_r(&now, &localTime);
-#endif
     ostringstream out;
     out << put_time(&localTime, "%Y-%m-%d %H:%M");
     return out.str();

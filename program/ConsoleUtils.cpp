@@ -11,17 +11,12 @@
 #include <iostream>
 #include <sstream>
 
-#ifdef _WIN32
 #ifndef NOMINMAX
 #define NOMINMAX
 #endif
 #include <conio.h>
 #include <io.h>
 #include <windows.h>
-#else
-#include <termios.h>
-#include <unistd.h>
-#endif
 
 using namespace std;
 
@@ -30,38 +25,19 @@ namespace FoodDeliverySystem::ConsoleUtils {
 namespace {
 
 bool consoleOutput() {
-#ifdef _WIN32
     return _isatty(_fileno(stdout)) != 0;
-#else
-    return isatty(fileno(stdout)) != 0;
-#endif
 }
 
 bool keyboardInput() {
-#ifdef _WIN32
     return _isatty(_fileno(stdin)) != 0;
-#else
-    return isatty(fileno(stdin)) != 0;
-#endif
 }
 
 void setColor(int color) {
     if (!consoleOutput()) {
         return;
     }
-#ifdef _WIN32
     SetConsoleTextAttribute(GetStdHandle(STD_OUTPUT_HANDLE), static_cast<WORD>(color));
     SetConsoleTextAttribute(GetStdHandle(STD_ERROR_HANDLE), static_cast<WORD>(color));
-#else
-    if (color == 0 || color == 7) cout << "\033[0m";
-    else if (color == 8) cout << "\033[90m";
-    else if (color == 10) cout << "\033[92m";
-    else if (color == 11) cout << "\033[96m";
-    else if (color == 12) cout << "\033[91m";
-    else if (color == 14) cout << "\033[93m";
-    else if (color == 15) cout << "\033[97m";
-    else cout << "\033[96m";
-#endif
 }
 
 string utf8Cut(const string& text, size_t maxLength) {
@@ -114,7 +90,6 @@ int pickCellColor(const string& cell) {
 }
 
 void initConsole() {
-#ifdef _WIN32
     SetConsoleOutputCP(CP_UTF8);
     SetConsoleCP(CP_UTF8);
     HANDLE hOut = GetStdHandle(STD_OUTPUT_HANDLE);
@@ -124,7 +99,6 @@ void initConsole() {
             SetConsoleMode(hOut, mode | ENABLE_VIRTUAL_TERMINAL_PROCESSING);
         }
     }
-#endif
 }
 
 size_t utf8Length(const string& text) {
@@ -346,11 +320,7 @@ void clearScreen() {
     if (!consoleOutput()) {
         return;
     }
-#ifdef _WIN32
     system("cls");
-#else
-    system("clear");
-#endif
 }
 
 void pauseScreen() {
@@ -362,7 +332,6 @@ void pauseScreen() {
     cout.flush();
     setColor(7);
 
-#ifdef _WIN32
     if (keyboardInput()) {
         HANDLE hIn = GetStdHandle(STD_INPUT_HANDLE);
         wchar_t buffer[64];
@@ -371,7 +340,6 @@ void pauseScreen() {
             return;
         }
     }
-#endif
 
     string value;
     if (!getline(cin, value)) {
@@ -616,7 +584,6 @@ string readLine(const string& prompt) {
     cout.flush();
     setColor(7);
 
-#ifdef _WIN32
     if (keyboardInput()) {
         HANDLE hIn = GetStdHandle(STD_INPUT_HANDLE);
         wchar_t buffer[1024];
@@ -633,7 +600,6 @@ string readLine(const string& prompt) {
             return StringUtils::trim(utf8);
         }
     }
-#endif
 
     string value;
     if (!getline(cin, value)) {
@@ -714,7 +680,6 @@ string readMasked(const string& prompt) {
 
     string value;
 
-#ifdef _WIN32
     while (true) {
         int symbol = _getch();
         if (symbol == 13 || symbol == 10) {
@@ -741,38 +706,6 @@ string readMasked(const string& prompt) {
         cout << '*';
         cout.flush();
     }
-#else
-    termios oldTerm{};
-    termios newTerm{};
-    tcgetattr(STDIN_FILENO, &oldTerm);
-    newTerm = oldTerm;
-    newTerm.c_lflag &= ~(ICANON | ECHO);
-    tcsetattr(STDIN_FILENO, TCSANOW, &newTerm);
-
-    while (true) {
-        int symbol = getchar();
-        if (symbol == EOF || symbol == '\n' || symbol == '\r') {
-            cout << '\n';
-            break;
-        }
-        if (symbol == 127 || symbol == 8) {
-            if (!value.empty()) {
-                value.pop_back();
-                cout << "\b \b";
-                cout.flush();
-            }
-            continue;
-        }
-        if (symbol < 32) {
-            continue;
-        }
-        value += static_cast<char>(symbol);
-        cout << '*';
-        cout.flush();
-    }
-
-    tcsetattr(STDIN_FILENO, TCSANOW, &oldTerm);
-#endif
 
     return StringUtils::trim(value);
 }
